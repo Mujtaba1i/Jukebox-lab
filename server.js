@@ -20,7 +20,7 @@ app.use(express.json());
 
 
 // Routes 
-app.use('/jukebox', juckboxCtrl)
+app.use('/tracks', juckboxCtrl)
 
 
 

@@ -26,7 +26,11 @@ router.get('/:id', async (req,res)=>{
     try {
         const {id} = req.params
         const oneJukebox = await Jukebox.findById(id)
-        res.status(200).json(oneJukebox)
+        if (!oneJukebox) {
+            res.status(404).json({err: 'track Not Found'})
+        } else {
+            res.status(200).json(oneJukebox)
+        }
     } catch (err) {
         console.error('Ran into an error' + err)
         res.status(500).json({error: "Failed to get"})
@@ -36,8 +40,12 @@ router.get('/:id', async (req,res)=>{
 router.delete('/:id', async (req,res)=>{
     try {
         const {id} = req.params
-        await Jukebox.findByIdAndDelete(id)
-        res.status(200).json({message: "Deleted"})
+        const oneJuckbox = await Jukebox.findByIdAndDelete(id)
+        if (!oneJuckbox) {
+            res.status(404).json({err: 'track Not Found'})
+        } else {
+            res.status(200).json({message: "Deleted"})
+        }
     } catch (err) {
         console.error('Ran into an error' + err)
         res.status(500).json({error: "Failed to delete"})
@@ -48,7 +56,11 @@ router.put('/:id', async (req,res)=>{
     try {
         const {id} = req.params
         const oneJukebox = await Jukebox.findByIdAndUpdate(id, req.body, {new: true})
-        res.status(200).json(oneJukebox)
+        if (!oneJukebox) {
+            res.status(404).json({err: 'track Not Found'})
+        } else {
+            res.status(200).json({oneJukebox})
+        }
     } catch (err) {
         console.error('Ran into an error' + err)
         res.status(500).json({error: "Failed to update"})
