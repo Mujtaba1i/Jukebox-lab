@@ -44,5 +44,16 @@ router.delete('/:id', async (req,res)=>{
     }
 })
 
+router.put('/:id', async (req,res)=>{
+    try {
+        const {id} = req.params
+        const oneJukebox = await Jukebox.findByIdAndUpdate(id, req.body, {new: true})
+        res.status(200).json(oneJukebox)
+    } catch (err) {
+        console.error('Ran into an error' + err)
+        res.status(500).json({error: "Failed to update"})
+    }
+})
+
 
 module.exports = router;
